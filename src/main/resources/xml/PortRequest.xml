@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<PortRequest>
+    <portId>P1001</portId>
+    <mobile>9876543210</mobile>
+    <donor>JIO</donor>
+</PortRequest>
