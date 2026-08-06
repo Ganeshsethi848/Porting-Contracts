@@ -4,17 +4,18 @@
     xmlns="http://schemas.xmlsoap.org/wsdl/"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
-    xmlns:tns="http://ganesh.com/porting"
-    targetNamespace="http://ganesh.com/porting">
+    xmlns:tns="http://telecom.com/porting"
+    targetNamespace="http://telecom.com/porting">
 
 <types>
     <xs:schema>
-        <xs:import
-            namespace="http://ganesh.com/porting"
-            schemaLocation="../xsd/PortRequest.xsd"/>
-        <xs:import
-            namespace="http://ganesh.com/porting"
-            schemaLocation="../xsd/PortResponse.xsd"/>
+       <xs:import
+        namespace="http://telecom.com/porting"
+        schemaLocation="../xsd/PortRequest.xsd"/>
+
+      <xs:import
+       namespace="http://telecom.com/porting"
+       schemaLocation="../xsd/PortResponse.xsd"/>
     </xs:schema>
 </types>
 

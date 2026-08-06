@@ -1,12 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema">
+<xs:schema
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    targetNamespace="http://telecom.com/porting"
+    xmlns="http://telecom.com/porting"
+    elementFormDefault="qualified">
 
     <xs:element name="PortResponse">
         <xs:complexType>
             <xs:sequence>
 
-                <xs:element name="portId" type="xs:string" minOccurs="1"/>
+                <xs:element name="portId" type="xs:string"/>
                 <xs:element name="status" type="xs:string"/>
                 <xs:element name="message" type="xs:string"/>
 

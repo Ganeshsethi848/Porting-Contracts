@@ -4,17 +4,17 @@
     xmlns="http://schemas.xmlsoap.org/wsdl/"
     xmlns:xs="http://www.w3.org/2001/XMLSchema"
     xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
-    xmlns:tns="http://ganesh.com/operator"
-    targetNamespace="http://ganesh.com/operator">
+    xmlns:tns="http://telecom.com/operator"
+    targetNamespace="http://telecom.com/operator">
 
     <types>
         <xs:schema>
             <xs:import
-                namespace="http://ganesh.com/operator"
+                namespace="http://telecom.com/operator"
                 schemaLocation="../xsd/NotifyOperator.xsd"/>
 
             <xs:import
-                namespace="http://ganesh.com/operator"
+                namespace="http://telecom.com/operator"
                 schemaLocation="../xsd/NotifyAck.xsd"/>
         </xs:schema>
     </types>

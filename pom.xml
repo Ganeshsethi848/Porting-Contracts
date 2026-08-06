@@ -1,73 +1,75 @@
-<project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
-  <modelVersion>4.0.0</modelVersion>
-  <groupId>com.ganesh.porting</groupId>
-  <artifactId>porting-contracts</artifactId>
-  <version>0.0.1-SNAPSHOT</version>
-  
-  <properties>
-    <maven.compiler.source>25</maven.compiler.source>
-    <maven.compiler.target>25</maven.compiler.target>
-  </properties>
-  
-  <dependencies>
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+	<groupId>com.telecom.contracts</groupId>
+	<artifactId>porting-contracts</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
 
-    <dependency>
-        <groupId>jakarta.xml.bind</groupId>
-        <artifactId>jakarta.xml.bind-api</artifactId>
-        <version>4.0.2</version>
-    </dependency>
+	<properties>
+		<maven.compiler.source>17</maven.compiler.source>
+		<maven.compiler.target>17</maven.compiler.target>
+	</properties>
 
-    <dependency>
-        <groupId>org.glassfish.jaxb</groupId>
-        <artifactId>jaxb-runtime</artifactId>
-        <version>4.0.5</version>
-    </dependency>
+	<dependencies>
 
-</dependencies>
-  
-  <build>
+		<dependency>
+			<groupId>jakarta.xml.bind</groupId>
+			<artifactId>jakarta.xml.bind-api</artifactId>
+			<version>4.0.2</version>
+		</dependency>
 
-    <plugins>
+		<dependency>
+			<groupId>org.glassfish.jaxb</groupId>
+			<artifactId>jaxb-runtime</artifactId>
+			<version>4.0.5</version>
+		</dependency>
 
-        <plugin>
+	</dependencies>
 
-            <groupId>org.codehaus.mojo</groupId>
-            <artifactId>jaxb2-maven-plugin</artifactId>
-            <version>3.2.0</version>
+	<build>
 
-            <executions>
+		<plugins>
 
-                <execution>
+			<plugin>
 
-                    <goals>
-                        <goal>xjc</goal>
-                    </goals>
+				<groupId>org.codehaus.mojo</groupId>
+				<artifactId>jaxb2-maven-plugin</artifactId>
+				<version>3.2.0</version>
 
-                </execution>
+				<executions>
 
-            </executions>
+					<execution>
 
-            <configuration>
+						<goals>
+							<goal>xjc</goal>
+						</goals>
 
-                <sources>
+					</execution>
 
-                    <source>src/main/resources/xsd</source>
+				</executions>
 
-                </sources>
+				<configuration>
 
-                <packageName>
-                    com.ganesh.porting.generated
-                </packageName>
+					<sources>
 
-                <outputDirectory>
-                    ${project.basedir}/src/main/java
-                </outputDirectory>
+						<source>src/main/resources/xsd</source>
 
-            </configuration>
+					</sources>
 
-        </plugin>
+					<packageName>
+						com.techtez.porting.generated
+					</packageName>
 
-    </plugins>
+					<outputDirectory>
+						${project.build.directory}/generated-sources/jaxb
+					</outputDirectory>
 
-</build>
+				</configuration>
+
+			</plugin>
+
+		</plugins>
+
+	</build>
 </project>
