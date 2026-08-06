@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<definitions
+    xmlns="http://schemas.xmlsoap.org/wsdl/"
+    xmlns:xs="http://www.w3.org/2001/XMLSchema"
+    xmlns:soap="http://schemas.xmlsoap.org/wsdl/soap/"
+    xmlns:tns="http://telecom.com/porting"
+    targetNamespace="http://telecom.com/porting">
+
+<types>
+    <xs:schema>
+       <xs:import
+        namespace="http://telecom.com/porting"
+        schemaLocation="../xsd/PortRequest.xsd"/>
+
+      <xs:import
+       namespace="http://telecom.com/porting"
+       schemaLocation="../xsd/PortResponse.xsd"/>
+    </xs:schema>
+</types>
+
+    <message name="PortRequestMessage">
+    <part
+        name="parameters"
+        element="tns:PortRequest"/>
+    </message>
+
+    <message name="PortResponseMessage">
+    <part
+        name="parameters"
+        element="tns:PortResponse"/>
+    </message>
+    
+    
+       <portType name="PortingServicePortType">
+             <operation name="submitPortRequest">
+                   <input message="tns:PortRequestMessage"/>
+                   <output message="tns:PortResponseMessage"/>
+             </operation>
+
+       </portType>
+       
+<binding name="PortingServiceBinding" type="tns:PortingServicePortType">
+
+<soap:binding
+        style="document"
+        transport="http://schemas.xmlsoap.org/soap/http"/>
+
+    <operation name="submitPortRequest">
+        <soap:operation soapAction="submitPortRequest"/>
+
+        <input>
+            <soap:body use="literal"/>
+        </input>
+
+        <output>
+            <soap:body use="literal"/>
+        </output>
+
+    </operation>
+
+</binding>
+       
+<service name="PortingService">
+
+    <port
+        name="PortingServicePort"
+        binding="tns:PortingServiceBinding">
+
+        <soap:address
+            location="http://localhost:8080/porting-service"/>
+
+    </port>
+
+</service>
+</definitions>
